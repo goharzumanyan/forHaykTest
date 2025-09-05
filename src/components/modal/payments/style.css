@@ -1,0 +1,45 @@
+
+.paymentSystem .payment-container {
+    position: absolute;
+    bottom: 56px;
+    padding: 0 !important;
+    box-shadow: 0 8px 24px -3px #1018281A;
+    z-index: 10;
+    background:var(--white);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    height: initial !important;
+}
+
+.paymentSystem .payment-container >div.flex {
+    padding: 12px 16px;
+    gap: 12px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 30px;
+}
+
+.paymentSystem .payment-container >div.flex:hover{
+    background-color: var(--background);
+    border-radius: 8px;
+}
+
+
+@media (max-width: 768px) {
+    .paymentSystem .payment-container {
+        left: 0;
+        bottom: 0;
+        top: initial;
+        position: fixed;
+        width: 100%;
+        padding-bottom: 34px;
+        border: none;
+        border-radius: 20px 20px 0 0;
+        display: initial;
+    }
+
+    .calculator-container .list .flex{
+        padding: 12px 0;
+    }
+}

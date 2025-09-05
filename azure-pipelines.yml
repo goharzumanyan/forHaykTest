@@ -1,0 +1,59 @@
+# Docker
+# Build and push an image to Azure Container Registry
+# https://docs.microsoft.com/azure/devops/pipelines/languages/docker
+
+trigger:
+  - develop
+
+resources:
+  - repo: self
+
+variables:
+  # Container registry service connection established during pipeline creation
+  dockerRegistryServiceConnection: '168db7cc-7885-4d59-9c38-79960f06c33d'
+  imageRepository: 'paylinkclientweb'
+  containerRegistry: 'dinnopaylink.azurecr.io'
+  dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile'
+  tag: '$(Build.BuildId)'
+
+  # Agent VM image name
+  vmImageName: 'ubuntu-latest'
+  group: ACR-Credentials
+
+stages:
+  - stage: Build
+    displayName: Build and push stage
+    jobs:
+      - job: Build
+        displayName: Build
+        pool:
+          vmImage: $(vmImageName)
+        steps:
+          - task: Docker@2
+            displayName: Build and push an image to container registry
+            inputs:
+              command: buildAndPush
+              repository: $(imageRepository)
+              dockerfile: $(dockerfilePath)
+              containerRegistry: $(dockerRegistryServiceConnection)
+              tags: 'test'
+
+  - stage: Deploy
+    dependsOn: Build
+    jobs:
+      - job: DeployToVM
+        pool:
+          vmImage: 'ubuntu-latest'
+        steps:
+          - task: SSH@0
+            inputs:
+              sshEndpoint: 'TestVM-SSH'  # Use the SSH Service Connection Name
+              runOptions: 'commands'
+              commands: |
+                echo $(ACR_PASSWORD) docker login dinnopaylink.azurecr.io -u $(ACR_USERNAME) --password-stdin        
+                docker pull dinnopaylink.azurecr.io/paylinkclientweb:test
+                docker stop paylink-client-web || true
+                docker rm paylink-client-web || true
+                docker run -d -p 3006:3000 --name paylink-client-web dinnopaylink.azurecr.io/paylinkclientweb:test
+                docker system prune -f
+              failOnStderr: true

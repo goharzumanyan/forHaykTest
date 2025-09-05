@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  outline: none;
+}
+
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -moz-osx-font-smoothing: grayscale;
+  touch-action: manipulation;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--main-background);
+  position: relative;
+  height: 100%;
+  margin: 0;
+  font-feature-settings: 'kern';
+  font-family: 'DinnoFont', sans-serif;
+  color: var(--grey-text);
+  overflow-y: auto;
+}
+body:before {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  body{
+    background: none;
+  }
+  body:before {
+    content: " ";
+    display:block;
+    width:100%;
+    height: 120px;
+    background: var(--main-background);
+    position: absolute;
+    z-index: -1;
+  }
+}
+
+a {
+  background-color: transparent;
+  color: inherit;
+  -webkit-text-decoration: inherit;
+  text-decoration: inherit;
+}
+
+#root {
+  height: 100%;
+  overflow-y: auto;
+  display: grid;
+  place-items: center;
+}
+.text-center {
+  text-align: center;
+}
+
+.text-bold {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.flex {
+  display: flex;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+@font-face {
+  font-family: 'DinnoFont';
+  src: url('/fonts/NotoSansArmenian-Medium.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --background: #F6F7FA;
+  --main-background: #E1E4E8;
+  --bg-marble: #FAFAFA;
+  --black: #000000;
+  --blue: #216BFE;
+  --blue-hover: #2266f4;
+  --blue-border-hover: #1d5fe2;
+  --blue-button-hover: #216BFE33;
+  --blue-overlay: #102F83;
+  --button-disabled: #F8F9FA;
+  --grey-border: #00000029;
+  --grey-dashed-border: #4242421F;
+  --grey-text: #424242;
+  --grey-placeholder: #666666;
+  --Border-border-secondary: #D9DDE2;
+  --grey-toggler: #E1E4E8;
+  --text-primary: #191F26;
+  --text-secondary: #4A5B70;
+  --text-tertiary: #99A4B2;
+  --text-disabled: #BDC4CD;
+  --error: #BF3636;
+  --light-blue: #216BFE0F;
+  --white: #FFFFFF;
+  --success: #00D35F
+}
+
+#root >.grid {
+  place-items: center;
+  width: 600px;
+}
+
+.wrapper-container {
+  max-width: 600px;
+  width: 100%;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-color: var(--main-background);
+
+}
+
+@media (max-width: 768px) {
+  .toggle-modal-container:before {
+    content: '';
+    display: block;
+    margin: -8px auto;
+    width: 40px;
+    height: 3px;
+    background-color: var(--blue);
+  }
+
+  .toggle-modal-container {
+    height: 19px;
+  }
+
+  .modal-overlay {
+    background-color: var(--grey-text);
+    height: 100%;
+    width: 100%;
+    left: 0;
+    top: 0;
+    position: fixed;
+    z-index: 1;
+    opacity: 0.51;
+  }
+}
+
+.title {
+  text-align: center;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.secondary-text {
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+button[type="submit"] {
+  width: 100%;
+  background-color: var(--blue);
+  color: white;
+  padding: 9px;
+  border: 1px solid  var(--blue);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  margin-top: 24px;
+}
+
+button[type="submit"]:hover {
+  background-color: var(--blue-hover);
+  border-color: var(--blue-border-hover);
+}
+
+button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: initial;
+}
+
+.error-message {
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--error);
+}
+@media (max-width: 768px) {
+  #root {
+    display: initial;
+  }
+
+  #root >.grid {
+    display: grid;
+    width: 100%;
+  }
+
+}

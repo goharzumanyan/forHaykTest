@@ -1,0 +1,12 @@
+{
+  "routes": [
+    {
+      "route": "/statement",
+      "serve": "/index.html"
+    },
+    {
+      "route": "/*",
+      "serve": "/index.html"
+    }
+  ]
+}
